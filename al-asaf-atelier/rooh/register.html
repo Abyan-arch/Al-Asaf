@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.auth-wrap{ max-width:460px; margin:0 auto; }</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <section class="section">
+    <div class="container auth-wrap">
+      <div class="text-center" data-reveal="fade">
+        <span class="eyebrow" style="justify-content:center;">Join the Atelier</span>
+        <h1 class="display-2 mt-2">Create Account</h1>
+        <p class="muted mt-1">Early access to drops, private previews and faster checkout.</p>
+      </div>
+      <form class="panel mt-3" id="registerForm" data-reveal="scale">
+        <div class="field-row">
+          <div class="field"><label>First Name</label><input required type="text"></div>
+          <div class="field"><label>Last Name</label><input required type="text"></div>
+        </div>
+        <div class="field"><label>Email Address</label><input required type="email"></div>
+        <div class="field"><label>Phone</label><input type="tel"></div>
+        <div class="field"><label>Password</label><input required type="password" minlength="6"></div>
+        <label class="flex items-center gap-1" style="font-size:13px;"><input required type="checkbox" style="accent-color:var(--gold);">I agree to the <a href="terms.html" class="gold">Terms</a> and <a href="privacy.html" class="gold">Privacy Policy</a></label>
+        <button type="submit" class="btn btn-primary btn-block mt-3 magnetic">Create Account</button>
+        <p class="text-center small mt-2">Already have an account? <a href="login.html" class="gold">Sign in</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){
+  document.getElementById('registerForm').addEventListener('submit', e=>{
+    e.preventDefault(); showToast("Account created — welcome to Al-Asaf"); setTimeout(()=>location.href='dashboard.html', 700);
+  });
+}
+</script>
+</body>
+</html>

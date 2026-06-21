@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.faq-item{ border-bottom:1px solid var(--line); }
+.faq-head{ display:flex; justify-content:space-between; align-items:center; width:100%; padding:22px 0; text-align:left; font-family:'Fraunces',serif; font-size:18px; }
+.faq-body{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
+.faq-body p{ padding-bottom:22px; color:var(--ink-soft); line-height:1.7; font-size:14px; max-width:70ch; }
+.faq-icon{ transition:transform .3s; font-size:22px; color:var(--gold); }
+.faq-item.open .faq-icon{ transform:rotate(45deg); }
+.faq-cat{ font-size:13px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--gold); margin:40px 0 6px; }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <div class="page-header container">
+    <span class="eyebrow" style="justify-content:center;">Need Help?</span>
+    <h1 class="display-2 mt-2">Frequently Asked Questions</h1>
+  </div>
+  <section class="section" style="padding-top:0;">
+    <div class="container" style="max-width:760px;" id="faqList"></div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+const FAQS = [
+  { cat:"Orders & Shipping", q:"How long does delivery take?", a:"Domestic orders within Pakistan arrive in 2-5 business days. International orders typically take 7-14 business days depending on destination and customs processing." },
+  { cat:"Orders & Shipping", q:"Do you ship internationally?", a:"Yes — we ship to over 60 countries including the UAE, UK, USA, Canada, Saudi Arabia and Australia. Shipping costs are calculated at checkout based on destination and order weight." },
+  { cat:"Orders & Shipping", q:"Can I change or cancel my order?", a:"Orders can be modified or cancelled within 2 hours of placing them. After this window, your order enters production and cannot be changed. Contact our support team immediately if you need help." },
+  { cat:"Sizing & Tailoring", q:"How do I find my size?", a:"Each product page includes a size guide link with detailed measurements. As a general rule: XS fits bust 32-33in, S fits 34-35in, M fits 36-37in, L fits 38-39in, XL fits 40-41in." },
+  { cat:"Sizing & Tailoring", q:"Do you offer free tailoring?", a:"Yes — all unstitched and semi-stitched pieces purchased in-store or with custom measurements submitted online include complimentary basic tailoring." },
+  { cat:"Returns & Exchanges", q:"What is your return policy?", a:"Unstitched pieces are eligible for exchange within 14 days of delivery, provided they are unworn and in original packaging. Festive and bridal couture pieces are made-to-order and are final sale." },
+  { cat:"Returns & Exchanges", q:"My item arrived damaged — what do I do?", a:"Please email hello@al-asaf-atelier.com within 48 hours of delivery with photos of the damage and your order number. We'll arrange a replacement or refund right away." },
+  { cat:"Payments", q:"What payment methods do you accept?", a:"We accept all major credit and debit cards, bank transfer, and cash on delivery for orders within Pakistan." },
+  { cat:"Payments", q:"Is my payment information secure?", a:"Yes. All transactions are processed through encrypted, PCI-compliant payment gateways. We never store your full card details on our servers." },
+];
+function pageInit(){
+  let html = ""; let lastCat = "";
+  FAQS.forEach((f,i)=>{
+    if(f.cat!==lastCat){ html += `<div class="faq-cat">${f.cat}</div>`; lastCat=f.cat; }
+    html += `<div class="faq-item">
+      <button class="faq-head" onclick="toggleFaq(this)">${f.q}<span class="faq-icon">+</span></button>
+      <div class="faq-body"><p>${f.a}</p></div>
+    </div>`;
+  });
+  document.getElementById('faqList').innerHTML = html;
+}
+function toggleFaq(btn){
+  const item = btn.parentElement; const body = item.querySelector('.faq-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.faq-body').style.maxHeight=0; });
+  if(!isOpen){ item.classList.add('open'); body.style.maxHeight = body.scrollHeight+"px"; }
+}
+</script>
+</body>
+</html>

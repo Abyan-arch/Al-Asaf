@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="preloader"><div class="text-center"><div class="loader-mark">Al-Asaf</div><div class="loader-line"><span></span></div></div></div>
+<div id="headerMount"></div>
+<main>
+  <div class="page-header left container"><div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Wishlist</span></div><h1 class="display-2 mt-1">Your Wishlist</h1></div>
+  <section class="section" style="padding-top:10px;">
+    <div class="container"><div class="product-grid" id="wishlistGrid"></div></div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){ renderWishlistPage(); }
+function renderWishlistPage(){
+  const wl = Store.wishlist().map(getProduct).filter(Boolean);
+  if(wl.length===0){
+    document.getElementById('wishlistGrid').outerHTML = `<div class="empty-state" id="wishlistGrid"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M12 21s-7.5-4.6-10-9.3C0.3 8 2 4 6 4c2.4 0 4.3 1.4 6 3.4C13.7 5.4 15.6 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg><h3 class="mt-1">Nothing saved just yet.</h3><p class="muted mt-1">Tap the heart on any piece to save it here.</p><a href="shop.html" class="btn btn-primary mt-3 magnetic">Explore the Collection</a></div>`;
+    return;
+  }
+  renderGrid('wishlistGrid', wl);
+}
+</script>
+</body>
+</html>

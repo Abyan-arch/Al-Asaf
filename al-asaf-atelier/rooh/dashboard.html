@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.dash-grid{ display:grid; grid-template-columns:240px 1fr; gap:40px; }
+@media (max-width:860px){ .dash-grid{ grid-template-columns:1fr; } }
+.dash-nav a{ display:flex; align-items:center; gap:10px; padding:13px 16px; border-radius:10px; font-size:14px; font-weight:600; color:var(--ink-soft); }
+.dash-nav a.active, .dash-nav a:hover{ background:var(--ivory-deep); color:var(--ink); }
+.stat-card{ background:var(--white); border-radius:16px; padding:24px; box-shadow:0 20px 40px -28px rgba(33,29,23,.18); }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <div class="page-header left container" style="padding-bottom:0;">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>My Account</span></div>
+    <h1 class="display-2 mt-1">Welcome back, Sana</h1>
+  </div>
+  <section class="section" style="padding-top:30px;">
+    <div class="container dash-grid">
+      <nav class="dash-nav" style="display:flex;flex-direction:column;gap:4px;">
+        <a href="dashboard.html" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Overview</a>
+        <a href="order-history.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7L5 4H2"/></svg>Order History</a>
+        <a href="wishlist.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.3C0.3 8 2 4 6 4c2.4 0 4.3 1.4 6 3.4C13.7 5.4 15.6 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg>Wishlist</a>
+        <a href="#" id="addressTab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Addresses</a>
+        <a href="track-order.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Track Order</a>
+        <a href="#" onclick="showToast('Signed out'); setTimeout(()=>location.href='index.html',600); return false;" style="color:var(--clay);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a>
+      </nav>
+
+      <div>
+        <div class="product-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:40px;">
+          <div class="stat-card" data-reveal="fade"><div class="small">Total Orders</div><div class="hero-stat-num mt-1">6</div></div>
+          <div class="stat-card" data-reveal="fade"><div class="small">Wishlist Items</div><div class="hero-stat-num mt-1" id="dashWishCount">0</div></div>
+          <div class="stat-card" data-reveal="fade"><div class="small">Atelier Points</div><div class="hero-stat-num mt-1">1,240</div></div>
+        </div>
+
+        <div class="panel" data-reveal="fade">
+          <div class="flex justify-between items-center"><h3 style="font-size:18px;">Recent Order</h3><a href="order-history.html" class="small gold">View All &rarr;</a></div>
+          <div class="flex justify-between items-center mt-2" style="padding:14px 0;border-bottom:1px solid var(--line);">
+            <div><strong>#Al-Asaf-482913</strong><div class="small mt-1">Placed on 12 June 2026 &middot; 2 items</div></div>
+            <span class="badge badge-new" style="position:static;">Shipped</span>
+          </div>
+          <div class="flex justify-between items-center mt-2" style="padding:14px 0;">
+            <div><strong>#Al-Asaf-471002</strong><div class="small mt-1">Placed on 28 May 2026 &middot; 1 item</div></div>
+            <span class="badge badge-bestseller" style="position:static;">Delivered</span>
+          </div>
+        </div>
+
+        <div class="panel mt-3" data-reveal="fade">
+          <h3 style="font-size:18px;">Saved Address</h3>
+          <p class="muted mt-2" style="font-size:14px;">Sana Mahmood<br>House 12, Street 4, DHA Phase 6<br>Karachi, 75500, Pakistan<br>+92 300 1234567</p>
+          <button class="btn btn-outline btn-sm mt-1 magnetic" onclick="showToast('Address editor coming soon')">Edit Address</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){ document.getElementById('dashWishCount').textContent = Store.wishlist().length; }
+</script>
+</body>
+</html>

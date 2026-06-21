@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Bag — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="preloader"><div class="text-center"><div class="loader-mark">Al-Asaf</div><div class="loader-line"><span></span></div></div></div>
+<div id="headerMount"></div>
+<main>
+  <div class="page-header left container"><div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Your Bag</span></div><h1 class="display-2 mt-1">Your Bag</h1></div>
+  <section class="section" style="padding-top:10px;">
+    <div class="container" style="display:grid;grid-template-columns:1fr 360px;gap:50px;align-items:flex-start;">
+      <div id="cartPageItems"></div>
+      <div class="panel" id="cartSummary" style="position:sticky;top:120px;"></div>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){ renderCartPage(); }
+function renderCartPage(){
+  const cart = Store.cart();
+  const itemsEl = document.getElementById('cartPageItems');
+  const sumEl = document.getElementById('cartSummary');
+  if(cart.length===0){
+    itemsEl.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4"><path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7L5 4H2"/></svg><h3 class="mt-1">Your bag is feeling light.</h3><p class="muted mt-1">Pieces you add will appear here.</p><a href="shop.html" class="btn btn-primary mt-3 magnetic">Start Shopping</a></div>`;
+    sumEl.innerHTML = "";
+    return;
+  }
+  itemsEl.innerHTML = `<div class="panel">` + cart.map((item,idx)=>{
+    const p = getProduct(item.id); if(!p) return "";
+    return `<div class="flex gap-3" style="padding:22px 0;border-bottom:1px solid var(--line);">
+      <a href="product.html?id=${p.id}" style="width:110px;height:135px;border-radius:12px;overflow:hidden;flex-shrink:0;"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover;"></a>
+      <div style="flex:1;">
+        <div class="flex justify-between"><a href="product.html?id=${p.id}" style="font-family:'Fraunces',serif;font-size:18px;">${p.name}</a><strong>${formatPKR(p.price*item.qty)}</strong></div>
+        <div class="small mt-1">${p.edit}</div>
+        <div class="small">Size: ${item.size} &middot; Color: ${item.color}</div>
+        <div class="flex justify-between items-center mt-2">
+          <div class="qty-stepper"><button onclick="Store.updateQty(${idx}, ${item.qty-1})">&minus;</button><span>${item.qty}</span><button onclick="Store.updateQty(${idx}, ${item.qty+1})">&plus;</button></div>
+          <button class="small" style="color:var(--clay);" onclick="Store.removeFromCart(${idx})">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") + `</div>
+  <a href="shop.html" class="btn btn-outline mt-3 magnetic">&larr; Continue Shopping</a>`;
+
+  const subtotal = cartTotal(); const shipping = subtotal>15000?0:990; const total = subtotal+shipping;
+  sumEl.innerHTML = `
+    <h3 style="font-size:20px;">Order Summary</h3>
+    <div class="flex justify-between mt-3"><span class="muted">Subtotal</span><span>${formatPKR(subtotal)}</span></div>
+    <div class="flex justify-between mt-1"><span class="muted">Shipping</span><span>${shipping===0?'Free':formatPKR(shipping)}</span></div>
+    <hr class="divider mt-2">
+    <div class="flex justify-between mt-2" style="font-size:18px;font-weight:700;"><span>Total</span><span>${formatPKR(total)}</span></div>
+    <a href="checkout.html" class="btn btn-primary btn-block mt-3 magnetic">Proceed to Checkout</a>
+    <div class="flex gap-1 mt-2" style="justify-content:center;">
+      <input type="text" placeholder="Promo code" style="flex:1;padding:11px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;">
+      <button class="btn btn-outline btn-sm" onclick="showToast('Promo code applied')">Apply</button>
+    </div>`;
+}
+</script>
+</body>
+</html>

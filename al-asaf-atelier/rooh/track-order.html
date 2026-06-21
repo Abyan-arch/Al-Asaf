@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.track-line{ position:relative; padding-left:34px; }
+.track-step{ position:relative; padding-bottom:34px; }
+.track-step::before{ content:''; position:absolute; left:-34px; top:2px; width:14px; height:14px; border-radius:50%; background:var(--line); border:3px solid var(--ivory); box-shadow:0 0 0 2px var(--line); }
+.track-step.done::before{ background:var(--emerald); box-shadow:0 0 0 2px var(--emerald); }
+.track-step::after{ content:''; position:absolute; left:-28px; top:16px; width:1px; height:100%; background:var(--line); }
+.track-step:last-child::after{ display:none; }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <section class="section">
+    <div class="container" style="max-width:640px;">
+      <div class="text-center" data-reveal="fade">
+        <span class="eyebrow" style="justify-content:center;">Order Status</span>
+        <h1 class="display-2 mt-2">Track Your Order</h1>
+        <p class="muted mt-2">Enter your order number and email to view live status.</p>
+      </div>
+      <form class="panel mt-3" id="trackForm" data-reveal="scale">
+        <div class="field"><label>Order Number</label><input required type="text" placeholder="Al-Asaf-482913" value="Al-Asaf-482913"></div>
+        <div class="field"><label>Email Address</label><input required type="email" placeholder="you@example.com"></div>
+        <button type="submit" class="btn btn-primary btn-block magnetic">Track Order</button>
+      </form>
+
+      <div class="panel mt-3" id="trackResult" style="display:none;">
+        <div class="flex justify-between items-center"><h3 style="font-size:18px;">Order #Al-Asaf-482913</h3><span class="badge badge-new" style="position:static;">In Transit</span></div>
+        <p class="small mt-1">Estimated delivery: 24 June 2026</p>
+        <div class="track-line mt-3">
+          <div class="track-step done"><strong>Order Confirmed</strong><div class="small">12 June, 10:42 AM &mdash; Payment received</div></div>
+          <div class="track-step done"><strong>In Production</strong><div class="small">13 June, 4:10 PM &mdash; Atelier began tailoring</div></div>
+          <div class="track-step done"><strong>Shipped</strong><div class="small">16 June, 9:00 AM &mdash; Handed to courier (TCS)</div></div>
+          <div class="track-step"><strong>Out for Delivery</strong><div class="small">Expected 24 June</div></div>
+          <div class="track-step"><strong>Delivered</strong><div class="small">&mdash;</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){
+  document.getElementById('trackForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    document.getElementById('trackResult').style.display='block';
+    document.getElementById('trackResult').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+}
+</script>
+</body>
+</html>

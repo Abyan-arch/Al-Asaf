@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.success-check{ width:90px; height:90px; border-radius:50%; background:var(--emerald); display:flex; align-items:center; justify-content:center; margin:0 auto; }
+.success-check svg{ width:42px; height:42px; stroke:#fff; stroke-width:2; }
+.draw{ stroke-dasharray:30; stroke-dashoffset:30; animation:draw 0.7s .3s var(--ease-soft) forwards; }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <section class="section text-center">
+    <div class="container" style="max-width:560px;">
+      <div class="success-check" data-reveal="scale"><svg viewBox="0 0 24 24" fill="none"><path class="draw" d="M5 13l4 4L19 7"/></svg></div>
+      <span class="eyebrow mt-3" style="justify-content:center;">Order Confirmed</span>
+      <h1 class="display-2 mt-2">Thank you. Your<br><span class="italic gold">heritage piece</span> is on its way.</h1>
+      <p class="lede mt-2" style="margin:0 auto;">A confirmation has been sent to your email with order details. Our atelier will begin preparing your pieces within 24 hours.</p>
+      <div class="panel mt-3 text-left" id="orderDetails"></div>
+      <div class="flex gap-2 mt-3" style="justify-content:center;">
+        <a href="track-order.html" class="btn btn-primary magnetic">Track Order</a>
+        <a href="shop.html" class="btn btn-outline magnetic">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){
+  const order = Store.get('alasaf_last_order');
+  const o = Array.isArray(order) && order.length===0 ? null : order;
+  const real = JSON.parse(localStorage.getItem('alasaf_last_order'));
+  if(!real){ document.getElementById('orderDetails').innerHTML = `<p class="muted">Order #Al-Asaf-482913 &middot; Estimated delivery in 5-7 business days.</p>`; return; }
+  document.getElementById('orderDetails').innerHTML = `
+    <div class="flex justify-between"><span class="muted">Order Number</span><strong>${real.id}</strong></div>
+    <div class="flex justify-between mt-1"><span class="muted">Items</span><span>${real.items.reduce((s,i)=>s+i.qty,0)}</span></div>
+    <div class="flex justify-between mt-1"><span class="muted">Total Paid</span><strong>${formatPKR(real.total)}</strong></div>
+    <div class="flex justify-between mt-1"><span class="muted">Estimated Delivery</span><span>5&ndash;7 business days</span></div>`;
+}
+</script>
+</body>
+</html>

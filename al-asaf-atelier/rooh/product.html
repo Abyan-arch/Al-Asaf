@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+@media (max-width:900px){ .pd-grid{ grid-template-columns:1fr; gap:30px; } }
+.pd-main{ border-radius:22px; overflow:hidden; aspect-ratio:4/5; position:relative; cursor:zoom-in; }
+.pd-main img{ width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.pd-main.zoomed img{ transform:scale(1.8); cursor:zoom-out; }
+.pd-thumbs{ display:flex; gap:12px; margin-top:14px; }
+.pd-thumbs button{ width:70px; height:88px; border-radius:10px; overflow:hidden; border:2px solid transparent; }
+.pd-thumbs button.active{ border-color:var(--gold); }
+.pd-thumbs img{ width:100%; height:100%; object-fit:cover; }
+.acc-item{ border-bottom:1px solid var(--line); }
+.acc-head{ display:flex; justify-content:space-between; align-items:center; padding:18px 0; width:100%; font-weight:600; font-size:14px; }
+.acc-body{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); font-size:14px; color:var(--ink-soft); line-height:1.7; }
+.acc-item.open .acc-body{ padding-bottom:18px; }
+.acc-icon{ transition:transform .3s; }
+.acc-item.open .acc-icon{ transform:rotate(45deg); }
+.tabs-row{ display:flex; gap:30px; border-bottom:1px solid var(--line); margin-bottom:30px; }
+.tab-btn{ padding:14px 0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--taupe); border-bottom:2px solid transparent; }
+.tab-btn.active{ color:var(--ink); border-color:var(--gold); }
+.review-row{ border-bottom:1px solid var(--line); padding:18px 0; }
+</style>
+</head>
+<body>
+<div id="preloader"><div class="text-center"><div class="loader-mark">Al-Asaf</div><div class="loader-line"><span></span></div></div></div>
+<div id="headerMount"></div>
+
+<main>
+  <div class="container" style="padding-top:140px;">
+    <div class="breadcrumb" id="pdBreadcrumb"></div>
+  </div>
+
+  <section class="section" style="padding-top:24px;">
+    <div class="container">
+      <div class="pd-grid">
+        <div data-reveal="left">
+          <div class="pd-main" id="pdMain"><img id="pdMainImg" src="" alt=""></div>
+          <div class="pd-thumbs" id="pdThumbs"></div>
+        </div>
+        <div data-reveal="right" id="pdInfo"></div>
+      </div>
+
+      <div class="mt-4" style="max-width:760px;">
+        <div class="tabs-row">
+          <button class="tab-btn active" data-tab="desc">Description</button>
+          <button class="tab-btn" data-tab="ship">Shipping</button>
+          <button class="tab-btn" data-tab="reviews">Reviews</button>
+        </div>
+        <div id="tabDesc">
+          <div class="acc-item open"><button class="acc-head" onclick="this.parentElement.classList.toggle('open')">Product Details <span class="acc-icon">+</span></button><div class="acc-body" id="accDesc" style="max-height:300px;"></div></div>
+          <div class="acc-item"><button class="acc-head" onclick="toggleAcc(this)">Material &amp; Fabric <span class="acc-icon">+</span></button><div class="acc-body" id="accMaterial"></div></div>
+          <div class="acc-item"><button class="acc-head" onclick="toggleAcc(this)">Care Instructions <span class="acc-icon">+</span></button><div class="acc-body" id="accCare"></div></div>
+        </div>
+        <div id="tabShip" style="display:none;">
+          <p class="muted" style="line-height:1.8;font-size:14px;">Orders are dispatched from our Lahore atelier within 2&ndash;4 business days. Domestic delivery across Pakistan takes 2&ndash;5 days via courier. International orders ship to over 60 countries and typically arrive within 7&ndash;14 business days. You'll receive a tracking link by email once your order leaves the atelier — track anytime from the <a href="track-order.html" class="gold">Track Order</a> page. Unstitched pieces are eligible for exchange within 14 days; festive and bridal couture are made-to-order and final sale.</p>
+        </div>
+        <div id="tabReviews" style="display:none;">
+          <div class="flex items-center gap-2 mt-1" style="margin-bottom:20px;">
+            <span style="font-family:'Fraunces',serif;font-size:32px;" id="reviewAvg"></span>
+            <div><div id="reviewStars"></div><div class="small" id="reviewCount"></div></div>
+          </div>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--ivory-deep);">
+    <div class="container">
+      <div class="section-head" data-reveal="fade"><div><span class="eyebrow">You Might Also Love</span><h2 class="display-2 mt-1">Similar Pieces</h2></div></div>
+      <div class="product-grid" id="similarGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head" data-reveal="fade"><div><span class="eyebrow">Continue Browsing</span><h2 class="display-2 mt-1">Recently Viewed</h2></div></div>
+      <div class="product-grid" id="recentGrid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+let currentProduct;
+function toggleAcc(btn){ btn.parentElement.classList.toggle('open'); const body = btn.parentElement.querySelector('.acc-body'); body.style.maxHeight = btn.parentElement.classList.contains('open') ? body.scrollHeight+"px" : 0; }
+
+function pageInit(){
+  const id = new URLSearchParams(location.search).get('id') || PRODUCTS[0].id;
+  const p = getProduct(id) || PRODUCTS[0];
+  currentProduct = p;
+  document.title = p.name + " — Al-Asaf Atelier";
+
+  document.getElementById('pdBreadcrumb').innerHTML = `<a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>${p.name}</span>`;
+
+  document.getElementById('pdMainImg').src = p.img;
+  document.getElementById('pdThumbs').innerHTML = [p.img,p.imgHover].map((src,i)=>`<button class="${i===0?'active':''}" onclick="setMainImg('${src}',this)"><img src="${src}"></button>`).join("");
+  document.getElementById('pdMain').addEventListener('click', function(){ this.classList.toggle('zoomed'); });
+
+  let selSize = p.sizes[0]; let selColor = p.colors[0].name; let qty = 1;
+
+  function renderInfo(){
+    document.getElementById('pdInfo').innerHTML = `
+      <span class="product-cat">${p.edit}</span>
+      <h1 class="display-2 mt-1">${p.name}</h1>
+      <div class="flex items-center gap-1 mt-1">${starsHTML(p.rating)}<span class="small">${p.rating} (${p.reviews} reviews)</span></div>
+      <div class="product-price mt-2" style="font-size:26px;">
+        ${p.sale? `<span>${formatPKR(p.price)}</span><span class="price-strike" style="font-size:17px;">${formatPKR(p.sale)}</span><span class="badge badge-sale" style="position:static;">Save ${Math.round((1-p.price/p.sale)*-100)}%</span>` : `<span>${formatPKR(p.price)}</span>`}
+      </div>
+      <p class="lede mt-2" style="font-size:15px;">${p.desc}</p>
+      <hr class="divider mt-3">
+      <div class="mt-3">
+        <h4 style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;">Color &mdash; <span id="selColorLabel">${selColor}</span></h4>
+        <div class="opt-row mt-2">${p.colors.map(c=>`<button class="opt-color ${c.name===selColor?'selected':''}" style="background:${c.hex}" data-color="${c.name}"></button>`).join("")}</div>
+      </div>
+      <div class="mt-3">
+        <div class="flex justify-between" style="max-width:340px;"><h4 style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;">Size &mdash; <span id="selSizeLabel">${selSize}</span></h4><a href="#" class="small gold" onclick="alert('Size guide: XS(34) S(36) M(38) L(40) XL(42) XXL(44)'); return false;">Size Guide</a></div>
+        <div class="opt-row mt-2">${p.sizes.map(s=>`<button class="opt-size ${s===selSize?'selected':''}" data-size="${s}">${s}</button>`).join("")}</div>
+      </div>
+      <div class="flex items-center gap-2 mt-3">
+        <div class="qty-stepper"><button id="qtyMinus">&minus;</button><span id="qtyVal">1</span><button id="qtyPlus">&plus;</button></div>
+        <button class="btn btn-primary magnetic" style="flex:1;" id="addToCartBtn">Add to Bag &mdash; ${formatPKR(p.price)}</button>
+      </div>
+      <button class="btn btn-outline btn-block mt-2 magnetic" id="wishToggleBtn" data-wish-id="${p.id}">${Store.wishlist().includes(p.id) ? '♥ Saved to Wishlist' : '♡ Add to Wishlist'}</button>
+      <div class="flex gap-3 mt-3" style="font-size:13px;color:var(--ink-soft);">
+        <div class="flex items-center gap-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>Free tailoring</div>
+        <div class="flex items-center gap-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M3 7h13l4 4v6h-3M3 7v10h13M3 7l4-4h6l4 4"/></svg>Free shipping over Rs 15,000</div>
+      </div>
+    `;
+    document.getElementById('pdInfo').querySelectorAll('.opt-color').forEach(b=>b.addEventListener('click', ()=>{ selColor=b.dataset.color; renderInfo(); }));
+    document.getElementById('pdInfo').querySelectorAll('.opt-size').forEach(b=>b.addEventListener('click', ()=>{ selSize=b.dataset.size; renderInfo(); }));
+    document.getElementById('qtyMinus').addEventListener('click', ()=>{ qty=Math.max(1,qty-1); document.getElementById('qtyVal').textContent=qty; });
+    document.getElementById('qtyPlus').addEventListener('click', ()=>{ qty++; document.getElementById('qtyVal').textContent=qty; });
+    document.getElementById('addToCartBtn').addEventListener('click', ()=>{ Store.addToCart(p.id, selSize, selColor, qty); });
+    document.getElementById('wishToggleBtn').addEventListener('click', ()=>{ Store.toggleWishlist(p.id); renderInfo(); });
+  }
+  renderInfo();
+
+  document.getElementById('accDesc').innerHTML = `<p>${p.desc}</p>`;
+  document.getElementById('accMaterial').innerHTML = `<p>${p.material}</p>`;
+  document.getElementById('accCare').innerHTML = `<p>${p.care}</p>`;
+
+  document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+    ['Desc','Ship','Reviews'].forEach(t=>document.getElementById('tab'+t).style.display='none');
+    document.getElementById('tab'+(btn.dataset.tab==='desc'?'Desc':btn.dataset.tab==='ship'?'Ship':'Reviews')).style.display='block';
+  }));
+
+  document.getElementById('reviewAvg').textContent = p.rating;
+  document.getElementById('reviewStars').innerHTML = starsHTML(p.rating);
+  document.getElementById('reviewCount').textContent = p.reviews + " reviews";
+  document.getElementById('reviewList').innerHTML = REVIEWS_SAMPLE.map(r=>`
+    <div class="review-row"><div class="flex justify-between"><strong style="font-family:'Fraunces',serif;">${r.name}</strong><span class="small">${r.date}</span></div>${starsHTML(r.rating)}<p class="muted mt-1" style="font-size:14px;">${r.text}</p></div>`).join("");
+
+  renderGrid('similarGrid', relatedProducts(p));
+
+  let recent = Store.get('alasaf_recent').filter(rid=>rid!==p.id);
+  renderGrid('recentGrid', recent.map(getProduct).filter(Boolean));
+  recent.unshift(p.id); Store.set('alasaf_recent', recent.slice(0,8));
+
+  observeReveals();
+}
+function setMainImg(src, btn){ document.getElementById('pdMainImg').src = src; document.querySelectorAll('#pdThumbs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+</script>
+</body>
+</html>

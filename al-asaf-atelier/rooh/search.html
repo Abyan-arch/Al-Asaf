@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="text-center" style="max-width:560px;margin:0 auto 40px;">
+        <h1 class="display-2">Search the Atelier</h1>
+        <div class="flex gap-1 mt-3" style="border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 22px;">
+          <input id="pageSearchInput" type="text" placeholder="Search for kurtas, lawn, festive..." style="flex:1;border:none;outline:none;font-size:15px;background:none;">
+          <button class="btn btn-primary btn-sm magnetic" id="pageSearchBtn">Search</button>
+        </div>
+      </div>
+      <div class="small text-center muted" id="searchMeta"></div>
+      <div class="product-grid mt-3" id="searchPageResults"></div>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){
+  const q = new URLSearchParams(location.search).get('q') || "";
+  document.getElementById('pageSearchInput').value = q;
+  runSearch(q);
+  document.getElementById('pageSearchBtn').addEventListener('click', ()=>runSearch(document.getElementById('pageSearchInput').value));
+  document.getElementById('pageSearchInput').addEventListener('keydown', e=>{ if(e.key==='Enter') runSearch(e.target.value); });
+}
+function runSearch(q){
+  q = q.trim().toLowerCase();
+  const results = q.length<1 ? PRODUCTS : PRODUCTS.filter(p=>p.name.toLowerCase().includes(q) || p.edit.toLowerCase().includes(q) || p.collections.some(c=>c.includes(q)));
+  document.getElementById('searchMeta').textContent = q ? `${results.length} results for "${q}"` : `Showing all ${results.length} pieces`;
+  renderGrid('searchPageResults', results);
+}
+</script>
+</body>
+</html>

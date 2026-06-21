@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Al-Asaf Atelier</title>
+<link rel="stylesheet" href="css/style.css">
+<style>.auth-wrap{ max-width:420px; margin:0 auto; }</style>
+</head>
+<body>
+<div id="headerMount"></div>
+<main>
+  <section class="section">
+    <div class="container auth-wrap">
+      <div class="text-center" data-reveal="fade">
+        <span class="eyebrow" style="justify-content:center;">Welcome Back</span>
+        <h1 class="display-2 mt-2">Sign In</h1>
+        <p class="muted mt-1">Access your wishlist, order history and saved addresses.</p>
+      </div>
+      <form class="panel mt-3" id="loginForm" data-reveal="scale">
+        <div class="field"><label>Email Address</label><input required type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input required type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"></div>
+        <div class="flex justify-between" style="font-size:13px;">
+          <label class="flex items-center gap-1"><input type="checkbox" style="accent-color:var(--gold);">Remember me</label>
+          <a href="forgot-password.html" class="gold">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block mt-3 magnetic">Sign In</button>
+        <p class="text-center small mt-2">New to Al-Asaf? <a href="register.html" class="gold">Create an account</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="footerMount"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+function pageInit(){
+  document.getElementById('loginForm').addEventListener('submit', e=>{
+    e.preventDefault(); showToast("Signed in successfully"); setTimeout(()=>location.href='dashboard.html', 700);
+  });
+}
+</script>
+</body>
+</html>
